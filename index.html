@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embervale: Frontier Survival</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="title-overlay" class="overlay">
+    <div class="title-card">
+      <div class="title-art-wrap">
+        <img src="assets/title-world.jpg" alt="Embervale Frontier Landscape" class="title-art" />
+        <div class="title-art-scrim"></div>
+        <div class="title-badge">Nano Banana 3 Visuals</div>
+      </div>
+      <div class="title-body">
+        <h1>Embervale: Frontier Survival</h1>
+        <p class="subtitle">
+          Gather resources, kindle your campfire before nightfall, build a fortified homestead, and unlock the ancient Crystal Hollow across four progression eras.
+        </p>
+        <div class="title-actions">
+          <button id="btn-new-game" class="btn btn-primary">Begin Expedition</button>
+          <button id="btn-continue-game" class="btn btn-secondary" hidden>Continue Saved Run</button>
+        </div>
+        <p class="controls-hint">
+          Controls: <strong>WASD / Arrow Keys</strong> to move &amp; harvest · <strong>Click</strong> adjacent tiles to harvest or place structures
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <aside class="panel left-panel">
+      <div class="explorer-card">
+        <img src="assets/explorer-portrait.jpg" alt="Frontier Explorer" class="portrait-img" />
+        <div class="explorer-meta">
+          <div class="era-pill" id="era-badge">Era 1 · Castaway</div>
+          <div class="level-row">
+            <span id="level-label">Level 1</span>
+            <span id="xp-label" class="muted">0 / 50 XP</span>
+          </div>
+          <div class="bar-track xp-track"><div id="xp-bar" class="bar-fill xp-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>Survival Vitals</h3>
+        <div class="vital-row">
+          <div class="vital-head"><span>Health</span><span id="hp-val">100</span></div>
+          <div class="bar-track"><div id="hp-bar" class="bar-fill hp-fill"></div></div>
+        </div>
+        <div class="vital-row">
+          <div class="vital-head"><span>Hunger</span><span id="hunger-val">100</span></div>
+          <div class="bar-track"><div id="hunger-bar" class="bar-fill hunger-fill"></div></div>
+        </div>
+        <div class="vital-row">
+          <div class="vital-head"><span>Warmth</span><span id="warmth-val">100</span></div>
+          <div class="bar-track"><div id="warmth-bar" class="bar-fill warmth-fill"></div></div>
+        </div>
+        <div class="eat-actions">
+          <button id="btn-eat-berries" class="btn btn-sm">Eat Berries (+15)</button>
+          <button id="btn-eat-ration" class="btn btn-sm">Eat Ration (+35)</button>
+        </div>
+      </div>
+
+      <div class="section-block scene-block">
+        <div class="scene-header">
+          <h3 id="scene-title">Emerald Frontier</h3>
+          <span id="scene-tag" class="muted">Daytime</span>
+        </div>
+        <img id="scene-img" src="assets/title-world.jpg" alt="Current Biome Scene" class="scene-img" />
+        <p id="era-subtitle" class="scene-caption">Survive your first night &amp; kindle a campfire</p>
+      </div>
+    </aside>
+
+    <main class="center-stage">
+      <header class="top-hud">
+        <div class="hud-left">
+          <span class="day-pill" id="day-label">Day 1</span>
+          <span class="phase-pill" id="phase-label">Dawn</span>
+          <span id="tool-badges" class="tool-badges"></span>
+        </div>
+        <div class="hud-right">
+          <button id="btn-pause" class="btn btn-sm">Pause</button>
+          <button id="btn-speed" class="btn btn-sm">1x</button>
+          <button id="btn-save" class="btn btn-sm">Save</button>
+          <button id="btn-reset" class="btn btn-sm btn-danger">Restart</button>
+        </div>
+      </header>
+
+      <div id="build-banner" class="build-banner" hidden>
+        <span id="build-banner-text">Select an open tile within 2 steps to place structure</span>
+        <button id="btn-cancel-build" class="btn btn-sm">Cancel (Esc)</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="768" height="576"></canvas>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="dpad" aria-label="Touch Movement Controls">
+          <button class="dpad-btn" data-dx="0" data-dy="-1">▲</button>
+          <div class="dpad-mid">
+            <button class="dpad-btn" data-dx="-1" data-dy="0">◀</button>
+            <button class="dpad-btn" data-dx="0" data-dy="1">▼</button>
+            <button class="dpad-btn" data-dx="1" data-dy="0">▶</button>
+          </div>
+        </div>
+        <div class="log-box" id="log-box"></div>
+      </div>
+    </main>
+
+    <aside class="panel right-panel">
+      <div class="section-block">
+        <h3>Inventory</h3>
+        <div class="inv-grid" id="inv-grid"></div>
+      </div>
+
+      <div class="section-block">
+        <h3>Sandbox Build</h3>
+        <div class="card-list" id="build-list"></div>
+      </div>
+
+      <div class="section-block">
+        <h3>Craft &amp; Upgrade</h3>
+        <div class="card-list" id="craft-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

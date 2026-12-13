@@ -1,0 +1,9 @@
+{
+  "name": "embervale-survival",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Embervale: Frontier Survival — A progression-based survival & sandbox game with Nano Banana 3 visuals.",
+  "scripts": {
+    "test": "node --test tests/game.test.mjs"
+  }
+}
